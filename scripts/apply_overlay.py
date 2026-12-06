@@ -222,11 +222,11 @@ def main(extension: Path) -> None:
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", "utf-8")
 
     from mu_language_i18n import add_language_messages
-    locales = sorted(path.parent.name for path in
-        (extension / "_locales").glob("*/messages.json"))
+    locale_files = list((extension / "_locales").glob("*/messages.json"))
+    locales = sorted(path.parent.name for path in locale_files)
     (extension / "js" / "mu-locales.json").write_text(
         json.dumps(locales, ensure_ascii=False) + "\n", "utf-8")
-    for localization in (extension / "_locales").glob("*/messages.json"):
+    for localization in locale_files:
         data = json.loads(localization.read_text("utf-8"))
         data["extName"]["message"] = "muBlock"
         add_language_messages(data, localization.parent.name)

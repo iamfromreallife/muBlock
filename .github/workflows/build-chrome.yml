@@ -61,6 +61,21 @@ jobs:
           if unexpected:
               raise SystemExit("Unexpected changes outside the upstream delta: " + ", ".join(unexpected))
           PY
+      - name: Verify packaged filtering coverage against pinned Chromium
+        run: |
+          set -euo pipefail
+          upstream="$RUNNER_TEMP/uBOL-home/chromium"
+          diff -qr "$upstream/rulesets" dist/chrome-unpacked/rulesets
+          cmp "$upstream/js/redirect-resources.js" dist/chrome-unpacked/js/redirect-resources.js
+          python3 - "$upstream" <<'PY'
+          import json, sys
+          from pathlib import Path
+          built = Path("dist/chrome-unpacked")
+          original = Path(sys.argv[1])
+          def resources(root):
+              return json.loads((root / "manifest.json").read_text())["declarative_net_request"]
+          assert resources(original) == resources(built)
+          PY
       - name: Test MV3 YouTube player and SABR stream handling
         run: |
           node --check dist/chrome-unpacked/js/scripting/youtube-player.js

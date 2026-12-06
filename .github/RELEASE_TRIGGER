@@ -1,16 +1,12 @@
-muBlock 2026.1124.1811
-Upstream release: https://github.com/uBlockOrigin/uBOL-home/releases/tag/2026.1124.1811
-Upstream commit: 3d34aee059565540bc9d5129c14f69f6bb642b35
+muBlock 2026.1204.2038
+Upstream release: https://github.com/uBlockOrigin/uBOL-home/releases/tag/2026.1204.2038
+Upstream commit: 6f9cfb93d0d1253846d3e2a05aa1200b88448302
 
 ### Incorporated changes
-- Refresh Chromium's bundled filtering rules, regional lists, cosmetic filtering scripts and ruleset metadata.
-- Use a fresh, short-lived pairing secret when a content script launches an overlay. Stop the overlay if pairing fails.
-- Keep the crosshair cursor in overlay tools and the closed shadow root on Chromium. Upstream's direct-frame fallback applies to Safari.
-- Update the Chromium manifest version. The upstream Chromium diff contains no separate locale message or stylesheet changes.
+- Refresh Chromium's bundled filtering lists, generated network and cosmetic rules, scripts and metadata. Add redirect mappings for fundingchoices-reject.js and transcend-reject.js.
+- Route custom CSS and script injection diagnostics through upstream's standard debug logger.
+- Retain Flor's custom cosmetic filtering and global picker integration, Fenix YouTube handling, settings, language controls, branding, popup, dashboard and styling.
 
-### Flor-specific presentation
-- Retain the Flor popup, dashboard, element picker, language controls, theme, layout and icons through the existing overlay.
-- Preserve the fork's cosmetic rules, global picker and Fenix YouTube handling.
-
-Validation compares regenerated Flor files with the previous distribution outside the upstream Chromium diff.
-The package check resolves all static ruleset paths from the extension root and parses their JSON before testing the ZIP.
+### Performance and validation
+- Reuse the locale file list during the Flor build. Locale discovery drops from two directory scans to one. The sorted language menu and per-locale processing are preserved. No runtime speedup is claimed.
+- The build checks the entire generated rulesets directory byte-for-byte, the redirect table, and the manifest's declarative network request configuration against pinned upstream. Branch validation also checks for unexpected changes outside the upstream delta.
