@@ -1,12 +1,12 @@
-muBlock 2026.1204.2038
-Upstream release: https://github.com/uBlockOrigin/uBOL-home/releases/tag/2026.1204.2038
-Upstream commit: 6f9cfb93d0d1253846d3e2a05aa1200b88448302
+muBlock 2026.1210.1510
+Upstream release: https://github.com/uBlockOrigin/uBOL-home/releases/tag/2026.1210.1510
+Upstream commit: 67c9b7515aad90bf22bd6c005c98841d13f6cfdd
 
 ### Incorporated changes
-- Refresh Chromium's bundled filtering lists, generated network and cosmetic rules, scripts and metadata. Add redirect mappings for fundingchoices-reject.js and transcend-reject.js.
-- Route custom CSS and script injection diagnostics through upstream's standard debug logger.
-- Retain Flor's custom cosmetic filtering and global picker integration, Fenix YouTube handling, settings, language controls, branding, popup, dashboard and styling.
+- Add Stevo's AI Blocklist as an optional stock list. Refresh bundled network, cosmetic, scriptlet and strict-blocking rules and their metadata.
+- Incorporate upstream changes to clipboard-write protection, the static filtering parser, the bundled CSS parser and its license, and Breton, Greek and Albanian locale resources.
+- Apply the Flor overlay, preserving the branded popup, dashboard, styling, settings, language controls, global picker, custom cosmetic filtering and Fenix YouTube handling.
 
 ### Performance and validation
-- Reuse the locale file list during the Flor build. Locale discovery drops from two directory scans to one. The sorted language menu and per-locale processing are preserved. No runtime speedup is claimed.
-- The build checks the entire generated rulesets directory byte-for-byte, the redirect table, and the manifest's declarative network request configuration against pinned upstream. Branch validation also checks for unexpected changes outside the upstream delta.
+- Retain the single-pass locale discovery optimization. No additional performance gain was verified for this update.
+- Validate the packaged rulesets and manifest filtering configuration against pinned upstream, verify Flor files outside the upstream delta, exercise YouTube/SABR handling and check the install ZIP.
