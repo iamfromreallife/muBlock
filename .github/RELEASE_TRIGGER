@@ -10,3 +10,5 @@ Upstream commit: 67c9b7515aad90bf22bd6c005c98841d13f6cfdd
 ### Performance and validation
 - Retain the single-pass locale discovery optimization. No additional performance gain was verified for this update.
 - Validate the packaged rulesets and manifest filtering configuration against pinned upstream, verify Flor files outside the upstream delta, exercise YouTube/SABR handling and check the install ZIP.
+- The pinned build keeps all 56 previous ruleset IDs and adds a 57th, disabled by default. Upstream reports 122 accepted filters and 100 network rules for the new list.
+- The packaged Chromium test checks that the new list blocks the Molin shop widget script on a listed site when enabled, leaves an unrelated initiator unaffected by that rule, and stops matching after the list is disabled.
