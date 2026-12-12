@@ -13,7 +13,7 @@ The adapted YouTube script is rebuilt from an exact SHA-256-verified copy of the
 ## Direct download and installation
 
 <!-- MU_INSTALL_START -->
-[**Download muBlock_2026.1204.2038.zip directly**](https://github.com/iamfromreallife/muBlock/releases/download/v2026.1204.2038-build.71/muBlock_2026.1204.2038.zip)
+[**Download muBlock_2026.1210.1510.zip directly**](https://github.com/iamfromreallife/muBlock/releases/download/v2026.1210.1510-build.74/muBlock_2026.1210.1510.zip)
 <!-- MU_INSTALL_END -->
 
 **The link above is replaced automatically with a direct ZIP download link after each completed build.** The file is named **muBlock_VERSION.zip**, where VERSION is read from the bundled upstream uBlock Origin Lite manifest.
