@@ -110,6 +110,10 @@ jobs:
           zip -qr "../$MUBLOCK_ARCHIVE" .
           unzip -tq "../$MUBLOCK_ARCHIVE"
           unzip -p "../$MUBLOCK_ARCHIVE" manifest.json | cmp - manifest.json
+      - name: Test optional AI list in the packaged Chromium extension
+        run: |
+          unzip -q "dist/$MUBLOCK_ARCHIVE" -d "$RUNNER_TEMP/flor-zip"
+          node tests/stevo-rules.cjs "$RUNNER_TEMP/flor-zip"
       - name: Publish versioned workflow artifact
         uses: actions/upload-artifact@v4
         with:
