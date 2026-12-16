@@ -1,14 +1,16 @@
-muBlock 2026.1210.1510
-Upstream release: https://github.com/uBlockOrigin/uBOL-home/releases/tag/2026.1210.1510
-Upstream commit: 67c9b7515aad90bf22bd6c005c98841d13f6cfdd
+muBlock 2026.1214.1444
+Upstream release: https://github.com/uBlockOrigin/uBOL-home/releases/tag/2026.1214.1444
+Upstream commit: 2addf51dbb6611c249b88b96fa4079d9be878493
 
-### Incorporated changes
-- Add Stevo's AI Blocklist as an optional stock list. Refresh bundled network, cosmetic, scriptlet and strict-blocking rules and their metadata.
-- Incorporate upstream changes to clipboard-write protection, the static filtering parser, the bundled CSS parser and its license, and Breton, Greek and Albanian locale resources.
-- Apply the Flor overlay, preserving the branded popup, dashboard, styling, settings, language controls, global picker, custom cosmetic filtering and Fenix YouTube handling.
+### Changes
+- Enable user-script messaging when permissions change while the background worker is running. Cosmetic CSS insertion can continue when messaging is unavailable.
+- The element picker can initialize without crypto.randomUUID. The dashboard reserves space for the scrollbar to keep tabs aligned.
+- Refresh the bundled filter lists, CodeMirror bundle and scriptlets, including Zee Media player support, DOM-bypass handling and scriptlet logging.
 
-### Performance and validation
-- Retain the single-pass locale discovery optimization. No additional performance gain was verified for this update.
-- Validate the packaged rulesets and manifest filtering configuration against pinned upstream, verify Flor files outside the upstream delta, exercise YouTube/SABR handling and check the install ZIP.
-- The pinned build keeps all 56 previous ruleset IDs and adds a 57th, disabled by default. Upstream reports 122 accepted filters and 100 network rules for the new list.
-- The packaged Chromium test checks that the new list blocks the Molin shop widget script on a listed site when enabled, leaves an unrelated initiator unaffected by that rule, and stops matching after the list is disabled.
+### Flor behavior and performance
+- Keep the Flor popup and dashboard layouts, styles and icons, language controls, settings, global picker, custom cosmetic filtering and Fenix YouTube handling. Keep single-pass locale discovery.
+- Upstream removes eager JSON serialization of the original argument from the replacement scriptlet's logging call. No additional Flor-specific speedup was verified for this release.
+
+### Validation
+- The release build checks the packaged rulesets against pinned upstream byte for byte, compares manifest filtering configuration, and checks Flor files outside the upstream changes.
+- The build exercises YouTube/SABR handling and optional AI-list filtering in Chromium, and validates script syntax, branding, manifest resources and ZIP integrity before publication.
