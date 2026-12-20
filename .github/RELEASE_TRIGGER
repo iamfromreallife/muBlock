@@ -1,16 +1,13 @@
-muBlock 2026.1214.1444
-Upstream release: https://github.com/uBlockOrigin/uBOL-home/releases/tag/2026.1214.1444
-Upstream commit: 2addf51dbb6611c249b88b96fa4079d9be878493
+muBlock 2026.1218.1630
+Upstream release: https://github.com/uBlockOrigin/uBOL-home/releases/tag/2026.1218.1630
+Upstream commit: 9ca081db944f61212f976f274f1a421ef3d9cce2
 
 ### Changes
-- Enable user-script messaging when permissions change while the background worker is running. Cosmetic CSS insertion can continue when messaging is unavailable.
-- The element picker can initialize without crypto.randomUUID. The dashboard reserves space for the scrollbar to keep tabs aligned.
-- Refresh the bundled filter lists, CodeMirror bundle and scriptlets, including Zee Media player support, DOM-bypass handling and scriptlet logging.
+- Refresh network, cosmetic, scriptlet and strict-blocking filters and their generated metadata. The Zee Media video scriptlet binds its retry timer once and keeps the existing 150 ms retry interval.
+- Require Chromium 128 or later. Earlier builds advertised 122, but older Chromium can ignore response-header conditions and block legitimate requests, including GitHub scripts. See https://github.com/uBlockOrigin/uAssets/issues/35914. The package retains the complete upstream rulesets.
 
-### Flor behavior and performance
-- Keep the Flor popup and dashboard layouts, styles and icons, language controls, settings, global picker, custom cosmetic filtering and Fenix YouTube handling. Keep single-pass locale discovery.
-- Upstream removes eager JSON serialization of the original argument from the replacement scriptlet's logging call. No additional Flor-specific speedup was verified for this release.
+### Flor interface and performance
+- Keep the Flor popup, dashboard, icons, settings, language controls, global picker, custom cosmetic filtering and Fenix YouTube handling. Keep single-pass locale discovery. No additional Flor-specific performance gain was verified for this filter refresh.
 
 ### Validation
-- The release build checks the packaged rulesets against pinned upstream byte for byte, compares manifest filtering configuration, and checks Flor files outside the upstream changes.
-- The build exercises YouTube/SABR handling and optional AI-list filtering in Chromium, and validates script syntax, branding, manifest resources and ZIP integrity before publication.
+- The release workflow compares all packaged rulesets and the manifest's filtering configuration with pinned upstream, checks Flor files outside the upstream changes, and tests optional AI blocking in Chromium and YouTube/SABR handling. It also checks branding, JavaScript syntax, manifest resources and the install ZIP before publishing.
